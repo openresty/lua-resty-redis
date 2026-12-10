@@ -853,7 +853,7 @@ lua tcp socket read timed out
             local redis = require "resty.redis"
             local red = redis:new()
 
-            red:set_timeouts(1000, 1000, 100) -- 0.1 sec
+            red:set_timeout(1000)
 
             local ok, err = red:connect("127.0.0.1", $TEST_NGINX_REDIS_PORT)
             if not ok then
@@ -869,6 +869,7 @@ lua tcp socket read timed out
 
             ngx.say("flushall: ", res)
 
+            red:set_timeouts(1000, 1000, 100)
             local res, err = red:blpop("key", 1)
             if err then
                 ngx.say("failed to blpop: ", err)
